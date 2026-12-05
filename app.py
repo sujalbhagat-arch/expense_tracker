@@ -101,7 +101,7 @@ def init_db():
 
     conn.commit()
     conn.close()
-
+init_db()
 
 def seed_defaults(user_id: int, baseline_income: float = 9000.0):
     conn = get_conn()
