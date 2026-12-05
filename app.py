@@ -8,7 +8,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "student-expense-tracker-secret-key-2026")
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "database", "expense_web.db")
-
+os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
 DEFAULT_STUDENT_ESSENTIALS = [
     ("Room Rent", 3500.0, 1),
     ("Food", 2500.0, 1),
