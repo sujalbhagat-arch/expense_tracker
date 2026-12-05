@@ -172,7 +172,8 @@ def build_summary(user_id: int, month_year: str):
 
     spent_by_cat = {}
     for e in expenses:
-        spent_by_cat[e["category"]] = spent_by_cat.get(e["category"], 0.0) + e["amount"]
+        cat_key = str(e["category"]).strip().lower()
+        spent_by_cat[cat_key] = spent_by_cat.get(cat_key, 0.0) + float(e["amount"])
 
     planned_total = 0.0
     remaining_due = 0.0
@@ -182,8 +183,9 @@ def build_summary(user_id: int, month_year: str):
         if not t["is_active"]:
             continue
         cat = t["category"]
+        cat_key = str(cat).strip().lower()
         planned = float(t["planned_amount"])
-        actual = spent_by_cat.get(cat, 0.0)
+        actual = spent_by_cat.get(cat_key, 0.0)
         rem = max(0.0, planned - actual)
         planned_total += planned
         remaining_due += rem
