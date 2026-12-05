@@ -2,7 +2,6 @@ import os
 import sqlite3
 import hashlib
 from datetime import datetime
-from tkinter import INSERT
 from flask import Flask, render_template_string, request, redirect, url_for, session, flash
 
 app = Flask(__name__)
