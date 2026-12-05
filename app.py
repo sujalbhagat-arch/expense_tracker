@@ -617,6 +617,15 @@ def dashboard():
         '</div>'
         '<div>'
      '<label>Date</label>'
+     f'<input type="date" name="expense_date" value="{default_date}" required />'
+        '</div>'
+        '<div>'
+        '<label>&nbsp;</label>'
+        '<button type="submit" class="btn">Add Expense</button>'
+        '</div>'
+        '</form>'
+        '</div>'
+        '</div>'
     )
     return render_template_string(BASE_HTML, body=body)
 @app.route("/update-income", methods=["POST"])
