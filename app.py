@@ -627,6 +627,25 @@ def dashboard():
         '</div>'
         '</div>'
     )
+    body += (
+            '<div class="card" style="margin-top:16px;">'
+            '<h3>Recent Expenses</h3>'
+            '<table>'
+            '<thead><tr><th>Date</th><th>Item</th><th>Category</th><th>Type</th><th>Amount</th><th>Action</th></tr></thead>'
+            f'<tbody>{exp_rows}</tbody>'
+            '</table>'
+            '</div>'
+        )
+
+    body += (
+            '<div class="card" style="margin-top:16px;">'
+            '<h3>Essentials Breakdown</h3>'
+            '<table>'
+            '<thead><tr><th>Category</th><th>Planned</th><th>Actual</th><th>Remaining</th><th>Status</th></tr></thead>'
+            f'<tbody>{ess_rows}</tbody>'
+            '</table>'
+            '</div>'
+        )    
     return render_template_string(BASE_HTML, body=body)
 @app.route("/update-income", methods=["POST"])
 def update_income():
