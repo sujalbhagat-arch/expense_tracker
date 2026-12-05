@@ -733,6 +733,20 @@ def add_expense_route():
     notes = request.form.get("notes", "").strip()
     is_essential = 1 if request.form.get("is_essential") == "on" else 0
     payment_mode = request.form.get("payment_mode", "UPI").strip() or "UPI"
+    conn = get_conn()
+    cur = conn.cursor()
+    cur.execute(
+        "SELECT 1 FROM essential_templates WHERE user_id = ? AND LOWER(TRIM(category)) = LOWER(TRIM(?)) AND is_active = 1",
+        (uid, category),
+    )
+    ess_match = cur.fetchone()
+    conn.close()
+
+    cat_map = {c.strip().lower(): ess for c, ess in STUDENT_CATEGORIES}
+    if ess_match:
+        is_essential = 1
+    elif category.lower() in cat_map:
+        is_essential = 1 if cat_map[category.lower()] else 0
 
     if title and amount > 0:
             conn = get_conn()
